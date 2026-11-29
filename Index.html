@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet &amp; Glow | Modern Makeup Storefront &amp; Catalog</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: '#2B111A',
+            burgundy: '#5C1F33',
+            rose: '#C85A7C',
+            roseDark: '#A84262',
+            blush: '#FCEEF2',
+            blushSoft: '#F8E1E8',
+            ivory: '#FFF9F6',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'velvet': '0 12px 30px -8px rgba(43, 17, 26, 0.09)',
+            'velvet-lg': '0 22px 44px -12px rgba(43, 17, 26, 0.16)',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-ivory text-plum font-sans antialiased selection:bg-rose selection:text-white">
+  <!-- =========================================================
+       1. STICKY HEADER WITH BRAND LOGO, CATEGORY NAV, SEARCH & CART
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-plum/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Row: Brand Logo, Search Input & Bag Button -->
+      <div class="flex items-center justify-between gap-3 h-18 sm:h-20 py-2">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-burgundy to-plum text-blush flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <!-- Custom SVG Beauty Emblem -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 17l-1.9-5.3L5 9.8l5.1-1.9L12 3z" />
+              <circle cx="18.5" cy="17.5" r="1.5" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-2xl sm:text-[28px] font-bold tracking-tight text-plum block leading-none">
+              Velvet <span class="text-rose italic">&amp;</span> Glow
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-burgundy/75 font-semibold hidden sm:block mt-0.5">
+              Artisanal Color Cosmetics
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop & Tablet Live Search Input -->
+        <div class="hidden md:flex flex-1 max-w-sm mx-4 relative">
+          <input
+            id="desktop-search"
+            type="search"
+            placeholder="Search lipsticks, tints, blush, palettes..."
+            aria-label="Search makeup products"
+            class="w-full pl-10 pr-4 py-2 rounded-full bg-blush/80 border border-plum/15 text-sm text-plum placeholder:text-plum/45 focus:outline-none focus:ring-2 focus:ring-rose focus:bg-white transition-all"
+          />
+          <svg class="w-4 h-4 text-burgundy/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </div>
+
+        <!-- Cart Button & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2">
+          <button
+            id="open-cart-btn"
+            type="button"
+            aria-label="Open shopping bag"
+            class="inline-flex items-center gap-2 bg-plum hover:bg-burgundy text-ivory px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all shadow-sm hover:shadow active:scale-95"
+          >
+            <svg class="w-4 h-4 text-blushSoft" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span>Bag</span>
+            <span
+              id="cart-badge"
+              class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1.5 text-[11px] font-bold bg-rose text-white rounded-full transition-transform"
+            >
+              0
+            </span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            class="lg:hidden p-2 rounded-xl text-plum hover:bg-blush transition-colors"
+          >
+            <svg id="nav-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="nav-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Category Navigation Filter Bar -->
+      <nav
+        id="header-category-nav"
+        aria-label="Makeup Categories"
+        class="hidden lg:flex items-center justify-center gap-2 pb-3 pt-1 border-t border-plum/5"
+      >
+        <button
+          type="button"
+          data-category="All"
+          class="cat-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all bg-burgundy text-white shadow-xs"
+        >
+          All
+        </button>
+        <button
+          type="button"
+          data-category="Lipsticks"
+          class="cat-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all bg-blush text-plum hover:bg-blushSoft"
+        >
+          Lipsticks
+        </button>
+        <button
+          type="button"
+          data-category="Foundations & Skin"
+          class="cat-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all bg-blush text-plum hover:bg-blushSoft"
+        >
+          Foundations &amp; Skin
+        </button>
+        <button
+          type="button"
+          data-category="Eyeshadow & Eyes"
+          class="cat-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all bg-blush text-plum hover:bg-blushSoft"
+        >
+          Eyeshadow &amp; Eyes
+        </button>
+        <button
+          type="button"
+          data-category="Blush & Highlighters"
+          class="cat-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all bg-blush text-plum hover:bg-blushSoft"
+        >
+          Blush &amp; Highlighters
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile & Tablet Drawer Menu with Search & Categories -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-ivory border-t border-plum/10 px-4 py-4 space-y-4 shadow-lg">
+      <div class="relative">
+        <input
+          id="mobile-search"
+          type="search"
+          placeholder="Search lipsticks, tints, blush, palettes..."
+          aria-label="Search makeup products on mobile"
+          class="w-full pl-10 pr-4 py-2.5 rounded-full bg-blush border border-plum/15 text-sm text-plum placeholder:text-plum/45 focus:outline-none focus:ring-2 focus:ring-rose focus:bg-white"
+        />
+        <svg class="w-4 h-4 text-burgundy/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button
+          type="button"
+          data-category="All"
+          class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-burgundy text-white"
+        >
+          All
+        </button>
+        <button
+          type="button"
+          data-category="Lipsticks"
+          class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blush text-plum"
+        >
+          Lipsticks
+        </button>
+        <button
+          type="button"
+          data-category="Foundations & Skin"
+          class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blush text-plum"
+        >
+          Foundations &amp; Skin
+        </button>
+        <button
+          type="button"
+          data-category="Eyeshadow & Eyes"
+          class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blush text-plum"
+        >
+          Eyeshadow &amp; Eyes
+        </button>
+        <button
+          type="button"
+          data-category="Blush & Highlighters"
+          class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blush text-plum"
+        >
+          Blush &amp; Highlighters
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         2. HERO BANNER
+    ========================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-blush via-[#F9DCE5] to-[#F3C6D4] border-b border-plum/10">
+      <!-- Soft Warm Light Blurs -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-rose/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-28 -left-24 w-96 h-96 rounded-full bg-burgundy/10 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Left Beauty Pitch -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-rose/30 text-burgundy text-xs font-semibold uppercase tracking-[0.18em] shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-rose"></span>
+              Weightless Pigments • Skin-Loving Formulas
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[64px] font-bold leading-[1.06] tracking-tight text-plum">
+              Luminous Color Crafted for <span class="text-burgundy italic">Effortless</span> Daily Glow
+            </h1>
+
+            <p class="text-base sm:text-lg text-plum/80 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              From plush velvet lip creams and breathable skin tints to molten highlighters and dimensional eye palettes—discover makeup designed to melt seamlessly into every undertone.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <a
+                href="#catalog"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-burgundy hover:bg-plum text-white font-semibold px-7 py-3.5 rounded-full transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
+              >
+                <span>Shop Collection</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+              <span class="text-xs font-medium text-burgundy/80">
+                Free standard shipping on orders ₹999+
+              </span>
+            </div>
+
+            <!-- Formula Highlights -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-plum/10 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-bold text-burgundy">100%</p>
+                <p class="text-xs text-plum/70">Cruelty-Free</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-bold text-burgundy">Squalane</p>
+                <p class="text-xs text-plum/70">&amp; Ceramide Rich</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-bold text-burgundy">All Tones</p>
+                <p class="text-xs text-plum/70">Buildable Shades</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Bespoke Makeup Flatlay SVG Showcase -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-md rounded-3xl bg-white/85 border border-rose/25 p-5 sm:p-7 shadow-velvet-lg backdrop-blur-xs">
+              <div class="rounded-2xl bg-gradient-to-br from-blush to-[#F5D0DC] p-5 border border-rose/15">
+                <svg viewBox="0 0 340 240" class="w-full h-auto drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Soft Shadow -->
+                  <ellipse cx="170" cy="212" rx="135" ry="18" fill="#2B111A" opacity="0.12" />
+
+                  <!-- Eyeshadow Compact -->
+                  <rect x="42" y="54" width="124" height="124" rx="22" fill="#FFF9F6" stroke="#C85A7C" stroke-width="2" />
+                  <circle cx="80" cy="92" r="22" fill="#E6A5B8" />
+                  <circle cx="128" cy="92" r="22" fill="#C85A7C" />
+                  <circle cx="80" cy="140" r="22" fill="#8C3B54" />
+                  <circle cx="128" cy="140" r="22" fill="#F3C69F" />
+
+                  <!-- Velvet Lipstick Bullet -->
+                  <g transform="translate(202, 42) rotate(14)">
+                    <rect x="8" y="88" width="44" height="74" rx="10" fill="#2B111A" />
+                    <rect x="8" y="88" width="44" height="14" rx="4" fill="#C85A7C" />
+                    <path d="M14 88 L14 26 C14 14 46 10 46 28 L46 88 Z" fill="#9E2A4B" />
+                    <line x1="22" y1="26" x2="22" y2="80" stroke="#F8E1E8" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+                  </g>
+
+                  <!-- Highlighter Swatch Pool -->
+                  <ellipse cx="268" cy="186" rx="34" ry="14" transform="rotate(-12 268 186)" fill="#F5C28B" opacity="0.85" />
+                </svg>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-roseDark font-bold">Editor’s Edit</span>
+                  <h2 class="font-serif text-xl font-bold text-plum">Rose Quartz Quad &amp; Velvet Lip</h2>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-blush text-burgundy text-xs font-bold border border-rose/25">
+                  Bestsellers
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. FILTERABLE & SEARCHABLE MAKEUP PRODUCT GRID (10 ITEMS)
+    ========================================================== -->
+    <section id="catalog" class="py-16 sm:py-22 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header & Sort Controls -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+        <div class="space-y-2 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-roseDark">Curated Color Edit</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-plum">
+            Makeup Collection
+          </h2>
+          <p class="text-plum/75 text-sm sm:text-base">
+            Select a shade swatch directly on any card, filter by category, or search by finish and formula.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <select
+            id="catalog-sort"
+            aria-label="Sort makeup products"
+            class="px-4 py-2.5 rounded-full bg-white border border-plum/15 text-sm font-medium text-plum focus:outline-none focus:ring-2 focus:ring-rose shadow-2xs cursor-pointer"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-plum/70 mb-6 pb-3 border-b border-plum/10">
+        <div class="flex items-center gap-2">
+          <span id="catalog-count">Showing 10 products</span>
+          <span id="active-filter-pill" class="hidden px-2.5 py-0.5 rounded-full bg-blush text-burgundy font-semibold text-xs"></span>
+        </div>
+        <button
+          id="clear-all-filters"
+          type="button"
+          class="hidden text-roseDark font-semibold hover:underline"
+        >
+          Reset search &amp; filters
+        </button>
+      </div>
+
+      <!-- 10 Makeup Product Cards Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="bg-plum text-ivory/85 border-t border-rose/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <p class="font-serif text-2xl font-bold text-white">
+            Velvet <span class="text-rose italic">&amp;</span> Glow
+          </p>
+          <p class="text-xs text-ivory/65 mt-1">
+            Modern cruelty-free makeup crafted with botanical oils and soft-focus pigments.
+          </p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-6 text-xs sm:text-sm font-medium">
+          <a href="#top" class="hover:text-blushSoft transition-colors">Home</a>
+          <a href="#catalog" class="hover:text-blushSoft transition-colors">Collection</a>
+          <button id="footer-bag-btn" type="button" class="hover:text-blushSoft transition-colors">Shopping Bag</button>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/10 text-center text-xs text-ivory/55">
+        &copy; <span id="copyright-year"></span> Velvet &amp; Glow Cosmetics. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       4. SLIDE-OUT SHOPPING CART DRAWER
+  ========================================================== -->
+  <div id="drawer-backdrop" class="fixed inset-0 bg-plum/55 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside
+    id="cart-drawer"
+    aria-label="Shopping Bag Drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-ivory text-plum z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 bg-gradient-to-r from-plum to-burgundy text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-blushSoft" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <h2 class="font-serif text-2xl font-bold">Your Beauty Bag</h2>
+      </div>
+      <button
+        id="close-cart-btn"
+        type="button"
+        aria-label="Close shopping bag"
+        class="p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Items / Order Confirmation Body -->
+    <div id="drawer-body" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated dynamically by JavaScript -->
+    </div>
+
+    <!-- Drawer Footer: Live Subtotal, Shipping & Total -->
+    <div id="drawer-footer" class="p-6 bg-blush/90 border-t border-plum/10 space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex items-center justify-between text-plum/75">
+          <span>Subtotal</span>
+          <span id="bag-subtotal" class="font-semibold text-plum">₹0</span>
+        </div>
+        <div class="flex items-center justify-between text-plum/75">
+          <span>Shipping <span class="text-[11px] text-burgundy">(Free at ₹999+)</span></span>
+          <span id="bag-shipping" class="font-semibold text-burgundy">₹0</span>
+        </div>
+        <div class="flex items-center justify-between text-base font-bold text-plum pt-2 border-t border-plum/10">
+          <span>Total</span>
+          <span id="bag-total" class="font-serif text-2xl text-burgundy">₹0</span>
+        </div>
+      </div>
+
+      <button
+        id="checkout-order-btn"
+        type="button"
+        class="w-full py-3.5 px-6 rounded-full bg-burgundy hover:bg-plum text-white font-semibold text-sm tracking-wide transition-all shadow-md hover:shadow-lg active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        Place Order
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       5. TOAST NOTIFICATION CONTAINER
+  ========================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: 10 MAKEUP PRODUCTS, SHADES, FILTER, CART & TOASTS
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+      // ---------------------------------------------------------
+      // 1. MAKEUP CATALOG DATA (10 Items Across 4 Categories)
+      // ---------------------------------------------------------
+      const products = [
+        {
+          id: 'velvet-lip-creme',
+          name: 'CloudVelvet Matte Lip Cream',
+          category: 'Lipsticks',
+          finish: 'Soft-Focus Velvet Matte',
+          rating: 4.9,
+          reviews: 318,
+          price: 699,
+          featuredOrder: 1,
+          artwork: 'lipstick',
+          shades: [
+            { name: 'Spiced Berry', hex: '#8E244D' },
+            { name: 'Rosewood Nude', hex: '#B85D6E' },
+            { name: 'Crimson Petal', hex: '#B91C1C' },
+          ],
+        },
+        {
+          id: 'lip-oil-gloss',
+          name: 'PlushHoney Lip Oil Glaze',
+          category: 'Lipsticks',
+          finish: 'High-Shine Cushion Oil',
+          rating: 4.8,
+          reviews: 242,
+          price: 599,
+          featuredOrder: 6,
+          artwork: 'lipstick',
+          shades: [
+            { name: 'Guava Nectar', hex: '#E06D7E' },
+            { name: 'Fig Jam', hex: '#6D283A' },
+            { name: 'Clear Shimmer', hex: '#F3C5A8' },
+          ],
+        },
+        {
+          id: 'silk-skin-tint',
+          name: 'DewDrop Hydrating Skin Tint',
+          category: 'Foundations & Skin',
+          finish: 'Natural Second-Skin Dew',
+          rating: 4.9,
+          reviews: 405,
+          price: 949,
+          featuredOrder: 2,
+          artwork: 'foundation',
+          shades: [
+            { name: 'Porcelain Warm', hex: '#F3D5C1' },
+            { name: 'Golden Honey', hex: '#D9A06F' },
+            { name: 'Rich Mahogany', hex: '#7C472B' },
+          ],
+        },
+        {
+          id: 'serum-concealer',
+          name: 'Brightening Peptide Concealer',
+          category: 'Foundations & Skin',
+          finish: 'Crease-Resistant Satin',
+          rating: 4.7,
+          reviews: 189,
+          price: 749,
+          featuredOrder: 7,
+          artwork: 'foundation',
+          shades: [
+            { name: 'Soft Peach', hex: '#F1C2A6' },
+            { name: 'Warm Almond', hex: '#C68B59' },
+            { name: 'Deep Truffle', hex: '#6E3F27' },
+          ],
+        },
+        {
+          id: 'setting-veil-powder',
+          name: 'Micro-Mist Blur Setting Powder',
+          category: 'Foundations & Skin',
+          finish: 'Translucent Airbrushed',
+          rating: 4.8,
+          reviews: 154,
+          price: 649,
+          featuredOrder: 9,
+          artwork: 'foundation',
+          shades: [
+            { name: 'Petal Sheer', hex: '#FCEEF2' },
+            { name: 'Banana Silk', hex: '#F5DF9E' },
+          ],
+        },
+        {
+          id: 'rose-quartz-palette',
+          name: 'Velvet Rose 6-Pan Eyeshadow Palette',
+          category: 'Eyeshadow & Eyes',
+          finish: 'Buttery Matte & Foil Shimmer',
+          rating: 4.9,
+          reviews: 276,
+          price: 1199,
+          featuredOrder: 3,
+          artwork: 'palette',
+          shades: [
+            { name: 'Mauve Dusk', hex: '#9D4EDD' },
+            { name: 'Champagne Foil', hex: '#E8C59B' },
+            { name: 'Plum Truffle', hex: '#4A192C' },
+          ],
+        },
+        {
+          id: 'curl-lift-mascara',
+          name: 'LashSculpt Tubing Mascara',
+          category: 'Eyeshadow & Eyes',
+          finish: 'Smudge-Proof Lengthening',
+          rating: 4.8,
+          reviews: 362,
+          price: 549,
+          featuredOrder: 5,
+          artwork: 'eye',
+          shades: [
+            { name: 'Obsidian Black', hex: '#1E1116' },
+            { name: 'Espresso Brown', hex: '#4B281E' },
+          ],
+        },
+        {
+          id: 'gel-precision-liner',
+          name: 'SilkGlide Micro Eye Liner',
+          category: 'Eyeshadow & Eyes',
+          finish: 'Water-Resistant Satin',
+          rating: 4.6,
+          reviews: 128,
+          price: 449,
+          featuredOrder: 10,
+          artwork: 'eye',
+          shades: [
+            { name: 'Velvet Noir', hex: '#190E12' },
+            { name: 'Burgundy Wine', hex: '#6E2139' },
+          ],
+        },
+        {
+          id: 'petal-cream-blush',
+          name: 'CheekKiss Whipped Cream Blush',
+          category: 'Blush & Highlighters',
+          finish: 'Weightless Flush Finish',
+          rating: 4.9,
+          reviews: 294,
+          price: 629,
+          featuredOrder: 4,
+          artwork: 'blush',
+          shades: [
+            { name: 'Blush Peony', hex: '#E57A96' },
+            { name: 'Terracotta Glow', hex: '#C96A52' },
+            { name: 'Mulberry Flush', hex: '#8A2C4E' },
+          ],
+        },
+        {
+          id: 'sunlit-liquid-highlighter',
+          name: 'AuraDrop Liquid Luminizer',
+          category: 'Blush & Highlighters',
+          finish: 'Glass-Skin Pearl Sheen',
+          rating: 4.8,
+          reviews: 211,
+          price: 679,
+          featuredOrder: 8,
+          artwork: 'blush',
+          shades: [
+            { name: 'Champagne Dew', hex: '#F3CFA0' },
+            { name: 'Rose Gold Mist', hex: '#E39AA8' },
+            { name: 'Bronze Solstice', hex: '#C68449' },
+          ],
+        },
+      ];
+
+      // ---------------------------------------------------------
+      // 2. CUSTOM SVG BEAUTY ARTWORK BY PRODUCT TYPE
+      // ---------------------------------------------------------
+      function renderBeautySVG(type, activeHex) {
+        if (type === 'lipstick') {
+          return `
+            <svg viewBox="0 0 220 128" class="w-full h-28 mx-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="110" cy="112" rx="66" ry="8" fill="#2B111A" opacity="0.12" />
+              <g transform="translate(86, 14) rotate(-8 24 50)">
+                <rect x="6" y="54" width="36" height="46" rx="8" fill="#2B111A" />
+                <rect x="6" y="54" width="36" height="10" rx="3" fill="${activeHex}" />
+                <path d="M11 54 L11 16 C11 7 37 5 37 18 L37 54 Z" fill="${activeHex}" />
+                <line x1="17" y1="16" x2="17" y2="48" stroke="#FFF9F6" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+              </g>
+            </svg>
+          `;
+        }
+        if (type === 'foundation') {
+          return `
+            <svg viewBox="0 0 220 128" class="w-full h-28 mx-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="110" cy="112" rx="68" ry="8" fill="#2B111A" opacity="0.12" />
+              <rect x="96" y="14" width="28" height="14" rx="4" fill="#2B111A" />
+              <rect x="107" y="28" width="6" height="10" fill="#D4A373" />
+              <rect x="78" y="38" width="64" height="68" rx="16" fill="#FFF9F6" stroke="#C85A7C" stroke-width="1.5" />
+              <rect x="84" y="54" width="52" height="44" rx="11" fill="${activeHex}" opacity="0.88" />
+              <circle cx="104" cy="76" r="6" fill="#FFF9F6" opacity="0.45" />
+            </svg>
+          `;
+        }
+        if (type === 'palette') {
+          return `
+            <svg viewBox="0 0 220 128" class="w-full h-28 mx-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="110" cy="112" rx="76" ry="8" fill="#2B111A" opacity="0.12" />
+              <rect x="46" y="22" width="128" height="82" rx="16" fill="#FFF9F6" stroke="#C85A7C" stroke-width="1.5" />
+              <circle cx="76" cy="48" r="14" fill="#F3C5A8" />
+              <circle cx="110" cy="48" r="14" fill="${activeHex}" />
+              <circle cx="144" cy="48" r="14" fill="#C85A7C" />
+              <circle cx="76" cy="80" r="14" fill="#A84262" />
+              <circle cx="110" cy="80" r="14" fill="#E6A5B8" />
+              <circle cx="144" cy="80" r="14" fill="#4A192C" />
+            </svg>
+          `;
+        }
+        if (type === 'eye') {
+          return `
+            <svg viewBox="0 0 220 128" class="w-full h-28 mx-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="110" cy="112" rx="72" ry="8" fill="#2B111A" opacity="0.12" />
+              <rect x="42" y="64" width="84" height="24" rx="10" fill="${activeHex}" />
+              <line x1="126" y1="76" x2="156" y2="76" stroke="#C85A7C" stroke-width="3" />
+              <line x1="156" y1="68" x2="178" y2="68" stroke="#2B111A" stroke-width="2" stroke-linecap="round" />
+              <line x1="156" y1="74" x2="180" y2="74" stroke="#2B111A" stroke-width="2" stroke-linecap="round" />
+              <line x1="156" y1="80" x2="178" y2="80" stroke="#2B111A" stroke-width="2" stroke-linecap="round" />
+              <line x1="156" y1="86" x2="175" y2="86" stroke="#2B111A" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 220 128" class="w-full h-28 mx-auto transition-transform duration-300 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="110" cy="112" rx="70" ry="8" fill="#2B111A" opacity="0.12" />
+            <circle cx="110" cy="64" r="38" fill="#FFF9F6" stroke="#C85A7C" stroke-width="1.5" />
+            <circle cx="110" cy="64" r="29" fill="${activeHex}" />
+            <ellipse cx="101" cy="54" rx="8" ry="5" transform="rotate(-25 101 54)" fill="#FFF9F6" opacity="0.45" />
+          </svg>
+        `;
+      }
+
+      // ---------------------------------------------------------
+      // 3. STATE MANAGEMENT
+      // ---------------------------------------------------------
+      let activeCategory = 'All';
+      let searchTerm = '';
+      let sortOption = 'featured';
+
+      // Track selected shade index per product id
+      const selectedShades = {};
+      products.forEach((p) => {
+        selectedShades[p.id] = 0;
+      });
+
+      // Shopping cart items: { cartKey, productId, name, shadeName, shadeHex, price, qty }
+      let bag = [];
+
+      // DOM Elements
+      const productGrid = document.getElementById('product-grid');
+      const catalogCount = document.getElementById('catalog-count');
+      const activeFilterPill = document.getElementById('active-filter-pill');
+      const clearAllFiltersBtn = document.getElementById('clear-all-filters');
+      const desktopSearch = document.getElementById('desktop-search');
+      const mobileSearch = document.getElementById('mobile-search');
+      const catalogSort = document.getElementById('catalog-sort');
+      const categoryBtns = document.querySelectorAll('.cat-filter-btn');
+
+      // ---------------------------------------------------------
+      // 4. FILTER, SEARCH, SORT & RENDER PRODUCTS
+      // ---------------------------------------------------------
+      function getFilteredProducts() {
+        const q = searchTerm.trim().toLowerCase();
+
+        const matches = products.filter((item) => {
+          const catMatch = activeCategory === 'All' || item.category === activeCategory;
+          const shadeNames = item.shades.map((s) => s.name.toLowerCase()).join(' ');
+          const textMatch =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q) ||
+            item.finish.toLowerCase().includes(q) ||
+            shadeNames.includes(q);
+          return catMatch && textMatch;
+        });
+
+        const sorted = [...matches];
+        if (sortOption === 'price-asc') {
+          sorted.sort((a, b) => a.price - b.price);
+        } else if (sortOption === 'price-desc') {
+          sorted.sort((a, b) => b.price - a.price);
+        } else if (sortOption === 'rating-desc') {
+          sorted.sort((a, b) => b.rating - a.rating);
+        } else {
+          sorted.sort((a, b) => a.featuredOrder - b.featuredOrder);
+        }
+
+        return sorted;
+      }
+
+      function renderProducts() {
+        const list = getFilteredProducts();
+        catalogCount.textContent = `Showing ${list.length} ${list.length === 1 ? 'product' : 'products'}`;
+
+        const hasFilters = activeCategory !== 'All' || searchTerm.trim() !== '';
+        clearAllFiltersBtn.classList.toggle('hidden', !hasFilters);
+
+        if (activeCategory !== 'All' && searchTerm.trim() !== '') {
+          activeFilterPill.textContent = `${activeCategory} • "${searchTerm.trim()}"`;
+          activeFilterPill.classList.remove('hidden');
+        } else if (activeCategory !== 'All') {
+          activeFilterPill.textContent = activeCategory;
+          activeFilterPill.classList.remove('hidden');
+        } else if (searchTerm.trim() !== '') {
+          activeFilterPill.textContent = `"${searchTerm.trim()}"`;
+          activeFilterPill.classList.remove('hidden');
+        } else {
+          activeFilterPill.classList.add('hidden');
+        }
+
+        if (list.length === 0) {
+          productGrid.innerHTML = `
+            <div class="col-span-full bg-white rounded-3xl border border-plum/10 p-10 text-center space-y-3">
+              <p class="font-serif text-2xl font-bold text-plum">No beauty items match your search</p>
+              <p class="text-sm text-plum/70">Try another shade name, category, or reset your filters.</p>
+              <button
+                type="button"
+                id="empty-reset-btn"
+                class="mt-2 inline-flex items-center px-5 py-2.5 rounded-full bg-burgundy text-white text-xs font-semibold hover:bg-plum transition-colors"
+              >
+                Show All Products
+              </button>
+            </div>
+          `;
+          const emptyBtn = document.getElementById('empty-reset-btn');
+          if (emptyBtn) emptyBtn.addEventListener('click', resetFilters);
+          return;
+        }
+
+        productGrid.innerHTML = list
+          .map((item) => {
+            const shadeIdx = selectedShades[item.id] || 0;
+            const currentShade = item.shades[shadeIdx] || item.shades[0];
+
+            const swatchesHTML = item.shades
+              .map(
+                (shade, idx) => `
+                <button
+                  type="button"
+                  data-product-id="${item.id}"
+                  data-shade-idx="${idx}"
+                  title="${shade.name}"
+                  aria-label="Select shade ${shade.name}"
+                  class="shade-swatch-btn w-6 h-6 rounded-full transition-transform focus:outline-none ${
+                    idx === shadeIdx
+                      ? 'ring-2 ring-offset-2 ring-burgundy scale-110'
+                      : 'ring-1 ring-plum/20 hover:scale-105'
+                  }"
+                  style="background-color: ${shade.hex};"
+                ></button>
+              `
+              )
+              .join('');
+
+            return `
+              <article class="group bg-white rounded-3xl border border-plum/10 overflow-hidden shadow-velvet hover:shadow-velvet-lg transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
+                <div>
+                  <!-- Card Artwork Header -->
+                  <div class="bg-gradient-to-br from-blush to-[#F6DCE5] p-4">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="px-2.5 py-1 rounded-full bg-white/90 text-burgundy text-[10px] font-bold uppercase tracking-wider">
+                        ${item.category}
+                      </span>
+                      <span class="inline-flex items-center gap-1 text-xs font-semibold text-plum bg-white/80 px-2.5 py-0.5 rounded-full">
+                        <span class="text-roseDark">★</span> ${item.rating.toFixed(1)}
+                      </span>
+                    </div>
+                    ${renderBeautySVG(item.artwork, currentShade.hex)}
+                  </div>
+
+                  <!-- Product Details -->
+                  <div class="p-5 pb-3 space-y-2.5">
+                    <div class="flex items-center justify-between text-[11px] text-plum/65 font-medium">
+                      <span>${item.finish}</span>
+                      <span>(${item.reviews})</span>
+                    </div>
+
+                    <h3 class="font-serif text-xl font-bold text-plum leading-snug">
+                      ${item.name}
+                    </h3>
+
+                    <!-- Shade Selector Swatches -->
+                    <div class="pt-1 space-y-1.5">
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="text-plum/65">Shade:</span>
+                        <span class="font-semibold text-burgundy">${currentShade.name}</span>
+                      </div>
+                      <div class="flex items-center gap-2.5 pt-0.5">
+                        ${swatchesHTML}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Price & Add to Cart Footer -->
+                <div class="px-5 pb-5 pt-3 border-t border-plum/5 flex items-center justify-between gap-3">
+                  <span class="font-serif text-2xl font-bold text-plum">₹${item.price}</span>
+                  <button
+                    type="button"
+                    data-add-product="${item.id}"
+                    class="add-bag-btn inline-flex items-center gap-1.5 bg-burgundy hover:bg-plum text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full transition-all active:scale-95 shadow-2xs"
+                  >
+                    <svg class="w-4 h-4 text-blushSoft" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span>Add to Cart</span>
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        // Attach Shade Swatch Listeners
+        document.querySelectorAll('.shade-swatch-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pid = btn.getAttribute('data-product-id');
+            const sIdx = Number(btn.getAttribute('data-shade-idx'));
+            selectedShades[pid] = sIdx;
+            renderProducts();
+          });
+        });
+
+        // Attach Add to Cart Listeners
+        document.querySelectorAll('.add-bag-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pid = btn.getAttribute('data-add-product');
+            const product = products.find((p) => p.id === pid);
+            if (!product) return;
+            const chosenShade = product.shades[selectedShades[pid] || 0] || product.shades[0];
+            addToBag(product, chosenShade);
+          });
+        });
+      }
+
+      function setCategory(cat) {
+        activeCategory = cat;
+        categoryBtns.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-category') === cat;
+          btn.classList.toggle('bg-burgundy', isMatch);
+          btn.classList.toggle('text-white', isMatch);
+          btn.classList.toggle('shadow-2xs', isMatch);
+          btn.classList.toggle('bg-blush', !isMatch);
+          btn.classList.toggle('text-plum', !isMatch);
+        });
+        renderProducts();
+      }
+
+      function resetFilters() {
+        searchTerm = '';
+        sortOption = 'featured';
+        desktopSearch.value = '';
+        mobileSearch.value = '';
+        catalogSort.value = 'featured';
+        setCategory('All');
+      }
+
+      categoryBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-category');
+          setCategory(cat);
+          // Close mobile drawer if open
+          if (!mobileDrawer.classList.contains('hidden')) {
+            toggleMobileDrawer(false);
+          }
+        });
+      });
+
+      function syncSearch(val) {
+        searchTerm = val;
+        if (desktopSearch.value !== val) desktopSearch.value = val;
+        if (mobileSearch.value !== val) mobileSearch.value = val;
+        renderProducts();
+      }
+
+      desktopSearch.addEventListener('input', (e) => syncSearch(e.target.value));
+      mobileSearch.addEventListener('input', (e) => syncSearch(e.target.value));
+      catalogSort.addEventListener('change', (e) => {
+        sortOption = e.target.value;
+        renderProducts();
+      });
+      clearAllFiltersBtn.addEventListener('click', resetFilters);
+
+      // ---------------------------------------------------------
+      // 5. SLIDE-OUT SHOPPING BAG DRAWER, PRICING & ORDER FLOW
+      // ---------------------------------------------------------
+      const cartDrawer = document.getElementById('cart-drawer');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const openCartBtn = document.getElementById('open-cart-btn');
+      const closeCartBtn = document.getElementById('close-cart-btn');
+      const footerBagBtn = document.getElementById('footer-bag-btn');
+      const cartBadge = document.getElementById('cart-badge');
+      const drawerBody = document.getElementById('drawer-body');
+      const drawerFooter = document.getElementById('drawer-footer');
+      const bagSubtotalEl = document.getElementById('bag-subtotal');
+      const bagShippingEl = document.getElementById('bag-shipping');
+      const bagTotalEl = document.getElementById('bag-total');
+      const checkoutOrderBtn = document.getElementById('checkout-order-btn');
+
+      function openDrawer() {
+        drawerBackdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawerBackdrop.classList.remove('opacity-0');
+          cartDrawer.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.classList.add('opacity-0');
+        cartDrawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          drawerBackdrop.classList.add('hidden');
+        }, 300);
+      }
+
+      openCartBtn.addEventListener('click', openDrawer);
+      footerBagBtn.addEventListener('click', openDrawer);
+      closeCartBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      function addToBag(product, shade) {
+        const cartKey = `${product.id}__${shade.name}`;
+        const existing = bag.find((item) => item.cartKey === cartKey);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          bag.push({
+            cartKey,
+            productId: product.id,
+            name: product.name,
+            shadeName: shade.name,
+            shadeHex: shade.hex,
+            price: product.price,
+            qty: 1,
+          });
+        }
+        renderBag();
+        showToast(`Added ${product.name} (${shade.name})`);
+      }
+
+      function updateBagQty(cartKey, delta) {
+        const idx = bag.findIndex((item) => item.cartKey === cartKey);
+        if (idx === -1) return;
+        bag[idx].qty += delta;
+        if (bag[idx].qty <= 0) {
+          bag.splice(idx, 1);
+        }
+        renderBag();
+      }
+
+      function removeBagItem(cartKey) {
+        bag = bag.filter((item) => item.cartKey !== cartKey);
+        renderBag();
+      }
+
+      function renderBag() {
+        const totalCount = bag.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const shipping = subtotal === 0 || subtotal >= 999 ? 0 : 79;
+        const grandTotal = subtotal + shipping;
+
+        cartBadge.textContent = totalCount;
+        bagSubtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+        bagShippingEl.textContent = subtotal === 0 ? '₹0' : shipping === 0 ? 'FREE' : `₹${shipping}`;
+        bagTotalEl.textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+        drawerFooter.classList.remove('hidden');
+
+        if (bag.length === 0) {
+          checkoutOrderBtn.disabled = true;
+          drawerBody.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4 space-y-4">
+              <div class="w-16 h-16 rounded-full bg-blush text-burgundy flex items-center justify-center border border-rose/25">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-plum">Your beauty bag is empty</h3>
+                <p class="text-sm text-plum/70 mt-1">
+                  Pick your favorite lip shades, skin tints, or glowing blushes to get started.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="bag-browse-btn"
+                class="px-5 py-2.5 rounded-full bg-burgundy text-white text-xs font-semibold hover:bg-plum transition-colors"
+              >
+                Explore Collection
+              </button>
+            </div>
+          `;
+          const browseBtn = document.getElementById('bag-browse-btn');
+          if (browseBtn) {
+            browseBtn.addEventListener('click', () => {
+              closeDrawer();
+              document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+            });
+          }
+          return;
+        }
+
+        checkoutOrderBtn.disabled = false;
+        drawerBody.innerHTML = bag
+          .map(
+            (item) => `
+            <div class="p-4 rounded-2xl bg-white border border-plum/10 shadow-2xs flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <h4 class="font-serif font-bold text-plum text-lg leading-snug">${item.name}</h4>
+                <div class="flex items-center gap-1.5 text-xs text-burgundy font-medium">
+                  <span class="w-3 h-3 rounded-full border border-plum/20 shrink-0" style="background:${item.shadeHex}"></span>
+                  <span>${item.shadeName}</span>
+                </div>
+                <p class="text-sm font-bold text-plum pt-1">₹${(item.price * item.qty).toLocaleString('en-IN')}</p>
+              </div>
+
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <button
+                  type="button"
+                  data-remove-key="${item.cartKey}"
+                  class="bag-remove-btn text-xs text-plum/50 hover:text-burgundy font-medium transition-colors"
+                >
+                  Remove
+                </button>
+                <div class="inline-flex items-center rounded-full bg-blush border border-plum/15 p-0.5">
+                  <button
+                    type="button"
+                    data-dec-key="${item.cartKey}"
+                    aria-label="Decrease quantity"
+                    class="bag-dec-btn w-7 h-7 rounded-full flex items-center justify-center text-plum hover:bg-white font-bold text-sm transition-colors"
+                  >
+                    −
+                  </button>
+                  <span class="px-2.5 text-xs font-bold text-plum">${item.qty}</span>
+                  <button
+                    type="button"
+                    data-inc-key="${item.cartKey}"
+                    aria-label="Increase quantity"
+                    class="bag-inc-btn w-7 h-7 rounded-full flex items-center justify-center text-plum hover:bg-white font-bold text-sm transition-colors"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        document.querySelectorAll('.bag-inc-btn').forEach((btn) => {
+          btn.addEventListener('click', () => updateBagQty(btn.getAttribute('data-inc-key'), 1));
+        });
+        document.querySelectorAll('.bag-dec-btn').forEach((btn) => {
+          btn.addEventListener('click', () => updateBagQty(btn.getAttribute('data-dec-key'), -1));
+        });
+        document.querySelectorAll('.bag-remove-btn').forEach((btn) => {
+          btn.addEventListener('click', () => removeBagItem(btn.getAttribute('data-remove-key')));
+        });
+      }
+
+      // Simulated Order Placement with Confirmation Feedback
+      checkoutOrderBtn.addEventListener('click', () => {
+        if (bag.length === 0) return;
+        const subtotal = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const shipping = subtotal >= 999 ? 0 : 79;
+        const totalPaid = subtotal + shipping;
+        const orderRef = 'VG-' + Math.floor(100000 + Math.random() * 900000);
+
+        bag = [];
+        cartBadge.textContent = '0';
+        drawerFooter.classList.add('hidden');
+
+        drawerBody.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-10 px-4 space-y-5">
+            <div class="w-16 h-16 rounded-full bg-blush text-burgundy flex items-center justify-center border border-rose/30">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="space-y-2">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-roseDark">Order Confirmed • #${orderRef}</span>
+              <h3 class="font-serif text-3xl font-bold text-plum">Your Glow Is on Its Way!</h3>
+              <p class="text-sm text-plum/80 leading-relaxed">
+                Thank you for shopping with <strong>Velvet &amp; Glow</strong>. Your order total of <strong>₹${totalPaid.toLocaleString('en-IN')}</strong> has been confirmed for dispatch.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="order-done-btn"
+              class="px-6 py-3 rounded-full bg-burgundy hover:bg-plum text-white text-sm font-semibold transition-all shadow-sm"
+            >
+              Continue Shopping
+            </button>
+          </div>
+        `;
+
+        document.getElementById('order-done-btn').addEventListener('click', () => {
+          renderBag();
+          closeDrawer();
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 6. TOAST NOTIFICATIONS & MOBILE MENU
+      // ---------------------------------------------------------
+      function showToast(message) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className =
+          'flex items-center gap-2.5 bg-plum text-ivory border border-rose/40 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium transform translate-y-3 opacity-0 transition-all duration-300';
+        toast.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-full bg-rose shrink-0"></span>
+          <span>${message}</span>
+        `;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-3', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-3', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 2500);
+      }
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const navOpenIcon = document.getElementById('nav-open-icon');
+      const navCloseIcon = document.getElementById('nav-close-icon');
+
+      function toggleMobileDrawer(forceState) {
+        const isOpen = typeof forceState === 'boolean' ? forceState : mobileDrawer.classList.contains('hidden');
+        mobileDrawer.classList.toggle('hidden', !isOpen);
+        navOpenIcon.classList.toggle('hidden', isOpen);
+        navCloseIcon.classList.toggle('hidden', !isOpen);
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileDrawer());
+
+      // Initial Render
+      renderProducts();
+      renderBag();
+    });
+  </script>
+</body>
+</html>
